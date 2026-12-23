@@ -100,23 +100,41 @@ function Navbar() {
         <button
           onClick={() => navigate("/settings")}
           aria-label="Settings"
-          className="cursor-pointer"
+          className="cursor-pointer relative group"
         >
           <Settings size={21} className="text-slate-500" />
+          <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2
+    whitespace-nowrap rounded-md bg-slate-900 px-2 py-1
+    text-xs text-white opacity-0 invisible
+    group-hover:opacity-100 group-hover:visible
+    transition-all duration-200">Settings</span>
         </button>
 
-        <button aria-label="Notifications" className="cursor-pointer" onClick={() => setShowNotifications(true)}>
-          <Bell size={21} className="text-slate-500" />
-        </button>
+        <button className="relative group" onClick={() => setShowNotifications(true)}>
+  <Bell size={21} className="text-slate-500" />
+
+  <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2
+    whitespace-nowrap rounded-md bg-slate-900 px-2 py-1
+    text-xs text-white opacity-0 invisible
+    group-hover:opacity-100 group-hover:visible
+    transition-all duration-200">
+    Notifications
+  </span>
+</button>
         {ShowNotifications && (
           <NotificationsModal onClose={() => setShowNotifications(false)}/>
         )}
-        <button aria-label="Profile" onClick={() => navigate("/profile")}>
+        <button aria-label="Profile" onClick={() => navigate("/profile")} className="group relative">
           <img
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1S23IF5W13_vrDS9blmIsRMcz3NoHvvBkHo6_TuW806ohURQwl2K_OZgN&s=10"
             alt="Profile"
             className="rounded-full w-8 h-8 object-cover cursor-pointer"
           />
+          <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2
+    whitespace-nowrap rounded-md bg-slate-900 px-2 py-1
+    text-xs text-white opacity-0 invisible
+    group-hover:opacity-100 group-hover:visible
+    transition-all duration-200">Profile</span>
         </button>
       </div>
     </nav>

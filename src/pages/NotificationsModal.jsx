@@ -18,7 +18,7 @@ function NotificationsModal({onClose}) {
                 <span className='text-sm text-gray-500'>
                     Recent Notifications
                 </span>
-                <button type="button" className='flex gap-2 items-center text-blue-500 text-sm'>
+                <button type="button" className='flex gap-2 items-center text-blue-500 text-sm cursor-pointer'>
                     <CheckCheck size={16}/>
                      Mark all read
                 </button>
