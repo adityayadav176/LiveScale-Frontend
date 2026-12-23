@@ -33,28 +33,8 @@ function Navbar() {
     };
   }, []);
 
-  const navItems = [
-    { name: "Overview", path: "/", end: true },
-    { name: "Subscriptions", path: "/subscribers" },
-    { name: "Streams", path: "/videos" },
-    { name: "Library", path: "/library" },
-  ];
-
   return (
-    <nav className="bg-white text-black flex justify-between h-[72px] items-center px-4 sm:px-6 w-full border-b border-slate-200">
-
-      {/* Logo */}
-      <div className="flex items-center gap-3">
-        <button className="sm:hidden" aria-label="Open menu">
-          <Menu size={22} />
-        </button>
-
-        <img
-          src={MainLogo}
-          alt="LiveScale"
-          className="h-9 w-auto object-contain"
-        />
-      </div>
+    <nav className="bg-white text-black flex justify-between h-[60px] items-center px-4 sm:px-6 w-full border-b border-slate-200">
 
       {/* Search */}
       <div className="relative w-72 lg:w-80 hidden sm:block">
@@ -75,40 +55,9 @@ function Navbar() {
         </kbd>
       </div>
 
-      {/* Navigation */}
-      <div className="hidden sm:flex items-center gap-5">
-        {navItems.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            end={item.end}
-            className={({ isActive }) =>
-              `transition-colors ${
-                isActive
-                  ? "text-blue-500 font-bold"
-                  : "font-medium hover:text-blue-500"
-              }`
-            }
-          >
-            {item.name}
-          </NavLink>
-        ))}
-      </div>
 
       {/* Actions */}
       <div className="hidden sm:flex gap-4 items-center">
-        <button
-          onClick={() => navigate("/settings")}
-          aria-label="Settings"
-          className="cursor-pointer relative group"
-        >
-          <Settings size={21} className="text-slate-500" />
-          <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2
-    whitespace-nowrap rounded-md bg-slate-900 px-2 py-1
-    text-xs text-white opacity-0 invisible
-    group-hover:opacity-100 group-hover:visible
-    transition-all duration-200">Settings</span>
-        </button>
 
         <button className="relative group" onClick={() => setShowNotifications(true)}>
   <Bell size={21} className="text-slate-500" />

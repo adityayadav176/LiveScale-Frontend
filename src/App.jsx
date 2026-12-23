@@ -10,13 +10,14 @@ import NotFound from './pages/NotFound';
 import DashboardLayout from './componenets/layout/DashboardLayout';
 import Profile from './pages/Profile';
 import NotificationsModal from './pages/NotificationsModal';
+import Sidebar from './componenets/layout/Sidebar';
 
 function App() {
   return (
     <Routes>
       <Route path='/' element={<DashboardLayout/>}>
         <Route index element={<HomePage/>}/>
-        <Route path='/a' element={<NotificationsModal/>}/>
+        <Route path='/a' element={<Sidebar/>}/>
         <Route path='/subscribers' element={<Subscribers/>}/>
         <Route path='/videos' element={<VideoPage/>}/>
         <Route path='/profile' element={<Profile/>}/>
