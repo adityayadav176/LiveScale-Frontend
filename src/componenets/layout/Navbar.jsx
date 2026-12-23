@@ -34,7 +34,7 @@ function Navbar() {
   }, []);
 
   return (
-    <nav className="bg-white text-black flex justify-between h-[60px] items-center px-4 sm:px-6 w-full border-b border-slate-200">
+    <nav className="bg-white text-black flex justify-between h-[60px] items-center px-4 sm:px-6 w-full">
 
       {/* Search */}
       <div className="relative w-72 lg:w-80 hidden sm:block">
@@ -55,12 +55,18 @@ function Navbar() {
         </kbd>
       </div>
 
+      <div className="flex gap-4 items-center justify-center">
+        <Menu className="sm:hidden"/>
+        <img src={MainLogo} alt="" className="object-cover h-15 sm:hidden w-15"/>
+      </div>
+
+
 
       {/* Actions */}
-      <div className="hidden sm:flex gap-4 items-center">
+      <div className="flex gap-5 items-center">
 
         <button className="relative group" onClick={() => setShowNotifications(true)}>
-  <Bell size={21} className="text-slate-500" />
+  <Bell size={25} className="text-slate-500" />
 
   <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2
     whitespace-nowrap rounded-md bg-slate-900 px-2 py-1
